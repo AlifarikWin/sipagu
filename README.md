@@ -9,7 +9,7 @@ Proyek Sistem Informasi — Alifarik Win Labibah (312310340), kelas I233E, Tekni
 ## Prasyarat
 
 - Node.js 20 atau lebih baru (`node -v`)
-- MySQL 8 atau MariaDB 10.6+ (misalnya modul MySQL pada XAMPP)
+- MySQL 8 atau MariaDB 10.4+ (misalnya modul MySQL pada XAMPP)
 - Chrome, Edge, atau Firefox terbaru
 - Ponsel berkamera pada jaringan yang sama (untuk operator; opsional, kode dapat diketik)
 

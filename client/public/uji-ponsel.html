@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Uji latensi dari ponsel - SIPAGU</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 20px; max-width: 520px; color: #0f172a; line-height: 1.5 }
+  h1 { font-size: 20px; margin: 0 0 8px }
+  button { width: 100%; padding: 16px; margin-top: 12px; font-size: 17px; font-weight: 600; border: 0; border-radius: 12px; background: #1d4ed8; color: #fff }
+  button:disabled { background: #94a3b8 }
+  pre { white-space: pre-wrap; background: #f1f5f9; padding: 14px; border-radius: 12px; font-size: 14px }
+</style>
+</head>
+<body>
+  <h1>Uji latensi dari ponsel</h1>
+  <p>Halaman ini mengirim 100 aktivitas dan mengukur waktu sejak data dikirim ponsel sampai siarannya diterima kembali oleh ponsel melalui jaringan. Masuk dahulu sebagai operator.</p>
+  <button id="mulai">Mulai uji</button>
+  <pre id="hasil">Belum dimulai.</pre>
+  <script src="/uji-ponsel.js"></script>
+</body>
+</html>

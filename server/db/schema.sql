@@ -1,5 +1,5 @@
 -- SIPAGU - skema basis data (sesuai Tabel 2.3 sampai Tabel 2.10 pada laporan akhir)
--- Kompatibel dengan MySQL 8 dan MariaDB 10.6+ (XAMPP)
+-- Kompatibel dengan MySQL 8 dan MariaDB 10.4+ (XAMPP)
 
 CREATE TABLE IF NOT EXISTS pengguna (
   id_pengguna   INT AUTO_INCREMENT PRIMARY KEY,

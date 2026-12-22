@@ -9,6 +9,7 @@ Seluruh pengujian memakai basis data terpisah, kecuali latensi dan pembanding ya
 | `npm run uji:kesesuaian` | Stok, KPI, peringatan, hak akses, dan pencatatan serentak dibandingkan dengan perhitungan manual |
 | `npm run uji:latensi` | Latensi 100 aktivitas (server harus berjalan; jalankan `npm run db:demo` lebih dahulu) |
 | `npm run uji:pembanding` | WebSocket dibandingkan dengan polling 2 dan 5 detik (server harus berjalan) |
+| `https://<IP-laptop>:3443/uji-ponsel.html` | Latensi 100 aktivitas dari ponsel melalui Wi-Fi (masuk sebagai operator, lalu tekan **Mulai uji**) |
 
 Hasil tersimpan di folder `hasil-uji/`. Hasil 22 Desember 2026 yang dipakai pada laporan disimpan di `uji/hasil-2026-12-22/`: `putaran-1` memakai kode sebelum perbaikan dan `putaran-2` sesudahnya.
 

@@ -1,0 +1,29 @@
+{
+ "durasi_detik": 62,
+ "websocket": {
+  "n": 100,
+  "rata": 1.9,
+  "min": 1,
+  "p95": 3,
+  "maks": 11,
+  "bawah2": 100
+ },
+ "polling_2_detik": {
+  "n": 100,
+  "rata": 1050,
+  "min": 46,
+  "p95": 1918,
+  "maks": 2005,
+  "bawah2": 99,
+  "permintaan": 35
+ },
+ "polling_5_detik": {
+  "n": 100,
+  "rata": 2463.6,
+  "min": 43,
+  "p95": 4728,
+  "maks": 5009,
+  "bawah2": 40,
+  "permintaan": 14
+ }
+}

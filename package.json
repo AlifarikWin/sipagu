@@ -1,0 +1,32 @@
+{
+  "name": "sipagu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SIPAGU - Sistem Informasi Pemantauan Aktivitas Gudang",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "db:init": "npm run db:init --workspace server",
+    "dev": "concurrently -k -n server,client -c blue,green \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "build": "npm run build --workspace client",
+    "start": "npm run start --workspace server",
+    "test": "npm test --workspace server",
+    "db:demo": "npm run db:demo --workspace server",
+    "uji:latensi": "npm run uji:latensi --workspace server",
+    "uji:fungsional": "node uji/uji-fungsional.js",
+    "uji:kesesuaian": "node uji/uji-kesesuaian.js",
+    "uji:pembanding": "node uji/uji-pembanding.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "playwright-core": "^1.63.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  }
+}

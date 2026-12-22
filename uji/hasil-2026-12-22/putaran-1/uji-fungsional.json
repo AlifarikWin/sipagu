@@ -1,0 +1,306 @@
+[
+ {
+  "kode": "U-01",
+  "kf": "KF-01",
+  "langkah": "Login sebagai supervisor, manajer, dan operator1 dengan kata sandi benar.",
+  "harapan": "Setiap peran masuk ke halaman sesuai perannya.",
+  "aktual": "Supervisor dan manajer masuk ke dashboard dengan menu berbeda; operator masuk ke daftar enam aktivitas.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-02",
+  "kf": "KF-01",
+  "langkah": "Login supervisor dengan kata sandi salah123.",
+  "harapan": "Akses ditolak dan pesan kesalahan tampil.",
+  "aktual": "Ditolak dengan pesan \"Nama pengguna atau kata sandi salah.\"",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-03",
+  "kf": "KF-01",
+  "langkah": "Manajer membuka alamat /pengguna secara langsung dan memanggil API pengguna.",
+  "harapan": "Halaman dan API menolak akses.",
+  "aktual": "Halaman menampilkan \"Halaman ini tidak tersedia untuk peran Anda\"; API membalas status 403.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-04",
+  "kf": "KF-02",
+  "langkah": "Supervisor menambah barang Kopi Bubuk 165 g dengan data lengkap.",
+  "harapan": "Barang tersimpan dengan kode berikutnya.",
+  "aktual": "Tersimpan dengan kode BRG-0013; pesan \"Barang berhasil ditambahkan.\"",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-05",
+  "kf": "KF-02",
+  "langkah": "Supervisor menambah barang dengan kode BRG-0001 yang sudah ada dan stok minimum -1.",
+  "harapan": "Kedua masukan ditolak dengan pesan yang jelas.",
+  "aktual": "Ditolak dengan pesan \"Stok minimum tidak boleh negatif.\" dan \"Data dengan kode atau nama tersebut sudah ada.\"",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-06",
+  "kf": "KF-02",
+  "langkah": "Supervisor memilih BRG-0001 lalu menekan Cetak label.",
+  "harapan": "Label Code 128 tampil dengan kode yang benar.",
+  "aktual": "Label Code 128 berisi kode BRG-0001 dan nama barang tampil, siap dicetak.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-07",
+  "kf": "KF-02",
+  "langkah": "Supervisor mencoba menghapus lokasi DOCK-IN melalui antarmuka dan API.",
+  "harapan": "Lokasi sistem tidak dapat dihapus.",
+  "aktual": "Tombol hapus tidak tersedia; API membalas status 400: \"Lokasi DOCK-IN dan DOCK-OUT dipakai sistem dan tidak dapat dihapus.\"",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-08",
+  "kf": "KF-03",
+  "langkah": "Supervisor membuat akun operator.uji, lalu akun itu dipakai login. Setelah itu akun dinonaktifkan.",
+  "harapan": "Akun dapat dipakai, lalu tidak dapat login setelah nonaktif.",
+  "aktual": "Akun baru berhasil login; setelah nonaktif ditolak dengan pesan \"Akun Anda dinonaktifkan. Hubungi supervisor gudang.\"",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-09",
+  "kf": "KF-03",
+  "langkah": "Supervisor membuat akun dengan kata sandi 7 karakter (1234567).",
+  "harapan": "Akun ditolak dengan pesan panjang minimum.",
+  "aktual": "Ditolak dengan pesan \"Kata sandi minimal 8 karakter.\"",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-10",
+  "kf": "KF-04",
+  "langkah": "Operator mengarahkan kamera ke label BRG-0001 hasil U-06 (kamera tiruan peramban).",
+  "harapan": "Kode terbaca dan nama barang terisi otomatis.",
+  "aktual": "Label terbaca; kolom barang terisi \"Beras Premium 5 kg\" (BRG-0001) tanpa pengetikan.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-11",
+  "kf": "KF-04",
+  "langkah": "Operator memasukkan kode BRG-9999 yang tidak terdaftar.",
+  "harapan": "Kode ditolak dan kolom barang tetap kosong.",
+  "aktual": "Muncul pesan \"Kode BRG-9999 tidak terdaftar sebagai barang.\"; formulir jumlah tidak terbuka.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-12",
+  "kf": "KF-05",
+  "langkah": "Operator mencatat penerimaan 60 BRG-0001 pada dokumen SJ-UJI-01.",
+  "harapan": "Aktivitas tersimpan dan stok DOCK-IN menjadi 60.",
+  "aktual": "Data tersimpan; stok BRG-0001 di DOCK-IN menjadi 60.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-13",
+  "kf": "KF-05",
+  "langkah": "Operator membuat dokumen penerimaan baru dengan nomor SJ-UJI-01 yang sudah dipakai.",
+  "harapan": "Dokumen ditolak.",
+  "aktual": "Ditolak dengan pesan \"Nomor dokumen sudah terdaftar. Pilih dari daftar dokumen yang sedang diproses.\"",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-14",
+  "kf": "KF-06",
+  "langkah": "Operator menempatkan 60 BRG-0001 dari DOCK-IN ke rak A-01-1.",
+  "harapan": "Stok DOCK-IN 0 dan stok A-01-1 menjadi 60.",
+  "aktual": "Stok DOCK-IN 0, stok A-01-1 60.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-15",
+  "kf": "KF-06",
+  "langkah": "Operator menerima 50 BRG-0002, lalu menempatkan 50 unit ke A-01-1 (terisi 60 dari kapasitas 100).",
+  "harapan": "Ditolak karena kapasitas tidak cukup; stok tidak berubah.",
+  "aktual": "Ditolak dengan pesan \"Kapasitas A-01-1 tidak cukup. Terisi 60 dari 100, sisa 40.\" Stok DOCK-IN tetap 50.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-16",
+  "kf": "KF-07",
+  "langkah": "Operator mengambil 15 BRG-0001 dari A-01-1, lalu mengirimkannya dengan dokumen SO-UJI-01.",
+  "harapan": "Stok A-01-1 menjadi 45 dan DOCK-OUT kembali 0.",
+  "aktual": "Setelah pengambilan DOCK-OUT 15; setelah pengiriman A-01-1 45 dan DOCK-OUT 0.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-17",
+  "kf": "KF-07",
+  "langkah": "Operator mengambil 46 BRG-0001 dari A-01-1 (stok 45) melalui antarmuka dan API.",
+  "harapan": "Ditolak; stok tidak berubah.",
+  "aktual": "Tombol Kirim tidak aktif (\"Tersedia di A-01-1: 45 karung — jumlah melebihi stok\"); API membalas 409: \"Stok tidak mencukupi. Tersedia 45 karung di A-01-1.\" Stok tetap 45.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-18",
+  "kf": "KF-08",
+  "langkah": "Operator memindahkan 10 BRG-0001 dari A-01-1 ke B-01-1.",
+  "harapan": "Stok A-01-1 menjadi 35 dan B-01-1 menjadi 10.",
+  "aktual": "Stok A-01-1 35, stok B-01-1 10.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-19",
+  "kf": "KF-08",
+  "langkah": "Operator memilih rak asal dan rak tujuan yang sama (A-01-1).",
+  "harapan": "Ditolak dengan pesan kesalahan.",
+  "aktual": "Ditolak dengan pesan \"Rak asal dan rak tujuan tidak boleh sama.\"",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-20",
+  "kf": "KF-09",
+  "langkah": "Operator melakukan stock opname B-01-1: hasil hitung 10 (sama dengan sistem), lalu A-01-1: hasil hitung 33 (sistem 35).",
+  "harapan": "Tanpa selisih pada B-01-1; selisih -2 pada A-01-1 dan stok disesuaikan.",
+  "aktual": "Selisih tercatat 0 dan -2; stok A-01-1 menjadi 33.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-21",
+  "kf": "KF-09",
+  "langkah": "Operator memindai DOCK-IN sebagai lokasi stock opname.",
+  "harapan": "Ditolak karena bukan rak penyimpanan.",
+  "aktual": "Ditolak dengan pesan \"DOCK-IN bukan rak penyimpanan. Pindai label rak.\"",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-22",
+  "kf": "KF-10",
+  "langkah": "Dashboard supervisor dibiarkan terbuka, lalu operator menerima 7 BRG-0003.",
+  "harapan": "Aktivitas tampil di umpan tanpa memuat ulang halaman.",
+  "aktual": "Baris Gula Pasir 1 kg muncul di umpan aktivitas tanpa pemuatan ulang halaman.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-23",
+  "kf": "KF-10",
+  "langkah": "Lima permintaan pengambilan 8 BRG-0001 dari A-01-1 (stok 33) dikirim bersamaan melalui API.",
+  "harapan": "Hanya empat yang diterima dan stok tidak negatif.",
+  "aktual": "4 permintaan diterima, 1 ditolak; stok akhir A-01-1 1.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-24",
+  "kf": "KF-11",
+  "langkah": "Memeriksa peringatan setelah selisih stock opname (U-20).",
+  "harapan": "Peringatan selisih diterima supervisor dan manajer.",
+  "aktual": "Tampil pada kedua peran: \"Selisih stock opname di A-01-1: Beras Premium 5 kg tercatat 35, hasil hitung 33 (selisih -2 karung).\"",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-25",
+  "kf": "KF-11",
+  "langkah": "Stok rak BRG-0001 turun ke 11 (minimum 20) melalui empat pengambilan pada U-23.",
+  "harapan": "Satu peringatan stok minimum muncul, tidak berulang.",
+  "aktual": "1 peringatan: \"Stok Beras Premium 5 kg di rak tinggal 19 karung, di bawah stok minimum 20 karung.\"",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-26",
+  "kf": "KF-11",
+  "langkah": "BRG-0002 dibiarkan di DOCK-IN melewati ambang uji 1 menit.",
+  "harapan": "Peringatan penempatan terlambat muncul otomatis.",
+  "aktual": "Peringatan tidak muncul dalam 90 detik setelah ambang terlewati.",
+  "status": "Gagal"
+ },
+ {
+  "kode": "U-27",
+  "kf": "KF-11",
+  "langkah": "Supervisor menekan Tandai selesai tanpa catatan, lalu mengulang dengan catatan penanganan.",
+  "harapan": "Tanpa catatan ditolak; dengan catatan berstatus selesai.",
+  "aktual": "Tanpa catatan: \"Tuliskan hasil penanganan minimal 5 karakter.\" Dengan catatan: status selesai, nama penangan tercatat.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-28",
+  "kf": "KF-12",
+  "langkah": "Supervisor memverifikasi SJ-UJI-01 yang masih diproses, lalu setelah operator menekan Selesai.",
+  "harapan": "Ditolak saat diproses; terverifikasi setelah selesai.",
+  "aktual": "Saat diproses ditolak (status 409); setelah selesai menjadi terverifikasi dan verifikator tercatat.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-29",
+  "kf": "KF-13",
+  "langkah": "Supervisor dan manajer membuka dashboard.",
+  "harapan": "Kartu KPI, umpan, panel peringatan, grafik, dan status zona tampil.",
+  "aktual": "Kelima bagian dashboard tampil pada kedua peran.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-30",
+  "kf": "KF-13",
+  "langkah": "Operator memanggil API dashboard dan laporan.",
+  "harapan": "Akses ditolak.",
+  "aktual": "API dashboard membalas 403 dan API laporan 403: \"Anda tidak memiliki akses untuk tindakan ini.\"",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-31",
+  "kf": "KF-14",
+  "langkah": "Manajer membuka Laporan dan KPI, lalu mengunduh PDF dan Excel periode 7 hari.",
+  "harapan": "Kedua berkas terunduh dan dapat dibuka.",
+  "aktual": "Terunduh Laporan-SIPAGU_2026-12-16_sd_2026-12-22.pdf dan Laporan-SIPAGU_2026-12-16_sd_2026-12-22.xlsx dengan format yang sah.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-32",
+  "kf": "KF-14",
+  "langkah": "Manajer meminta laporan dengan tanggal akhir sebelum tanggal awal.",
+  "harapan": "Ditolak dengan pesan kesalahan.",
+  "aktual": "API membalas 400: \"Tanggal akhir tidak boleh sebelum tanggal awal.\"",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-33",
+  "kf": "KF-15",
+  "langkah": "Supervisor mengoreksi satu pengambilan 8 BRG-0001 dari halaman Aktivitas.",
+  "harapan": "Aktivitas penyesuaian dibuat, stok kembali, catatan asal tetap ada.",
+  "aktual": "Stok A-01-1 kembali dari 1 menjadi 9; catatan asal tetap tersimpan dan bertanda dikoreksi.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-34",
+  "kf": "KF-15",
+  "langkah": "Supervisor mengoreksi aktivitas yang sama untuk kedua kalinya; operator mencoba mengoreksi.",
+  "harapan": "Keduanya ditolak.",
+  "aktual": "Supervisor: 409 \"Aktivitas ini sudah pernah dikoreksi.\" Operator: 403 \"Anda tidak memiliki akses untuk tindakan ini.\"",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-35",
+  "kf": "KNF-02",
+  "langkah": "Memeriksa penyimpanan kata sandi pada tabel pengguna.",
+  "harapan": "Kata sandi tersimpan sebagai hash bcrypt.",
+  "aktual": "5 dari 5 akun tersimpan sebagai hash bcrypt.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-36",
+  "kf": "KNF-07",
+  "langkah": "Server dihentikan saat dashboard terbuka, lalu dijalankan kembali.",
+  "harapan": "Koneksi tersambung ulang tanpa memuat ulang halaman.",
+  "aktual": "Indikator berubah menjadi \"Menyambung…\" lalu \"Terhubung\" kembali secara otomatis.",
+  "status": "Lulus"
+ },
+ {
+  "kode": "U-37",
+  "kf": "KF-01",
+  "langkah": "Pengguna sah login 11 kali berturut-turut dari satu perangkat.",
+  "harapan": "Seluruh login diterima karena kata sandinya benar.",
+  "aktual": "10 dari 11 login diterima; login ke-11 ditolak dengan status 429.",
+  "status": "Gagal"
+ },
+ {
+  "kode": "U-38",
+  "kf": "KF-01",
+  "langkah": "Login dengan kata sandi salah 11 kali berturut-turut.",
+  "harapan": "Percobaan ke-11 dibatasi.",
+  "aktual": "Sepuluh percobaan pertama ditolak (401) dan percobaan ke-11 dibatasi (429).",
+  "status": "Lulus"
+ }
+]

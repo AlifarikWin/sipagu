@@ -1,0 +1,356 @@
+{
+ "baris": [
+  {
+   "bagian": "A",
+   "butir": "Stok BRG-0001 di A-01-1",
+   "manual": 39,
+   "sistem": 39,
+   "ok": true
+  },
+  {
+   "bagian": "A",
+   "butir": "Stok BRG-0001 di A-01-2",
+   "manual": 28,
+   "sistem": 28,
+   "ok": true
+  },
+  {
+   "bagian": "A",
+   "butir": "Stok BRG-0002 di B-01-1",
+   "manual": 12,
+   "sistem": 12,
+   "ok": true
+  },
+  {
+   "bagian": "A",
+   "butir": "Stok DOCK-IN dan DOCK-OUT",
+   "manual": 0,
+   "sistem": 0,
+   "ok": true
+  },
+  {
+   "bagian": "A",
+   "butir": "Throughput (unit/jam)",
+   "manual": 23.9,
+   "sistem": 23.9,
+   "ok": true
+  },
+  {
+   "bagian": "A",
+   "butir": "Dock-to-stock (menit)",
+   "manual": 47.4,
+   "sistem": 47.4,
+   "ok": true
+  },
+  {
+   "bagian": "A",
+   "butir": "Akurasi picking (%)",
+   "manual": 75,
+   "sistem": 75,
+   "ok": true
+  },
+  {
+   "bagian": "A",
+   "butir": "Akurasi persediaan (%)",
+   "manual": 66.7,
+   "sistem": 66.7,
+   "ok": true
+  },
+  {
+   "bagian": "A",
+   "butir": "Peringatan terlambat pada menit ke-59 dan ke-60",
+   "manual": [
+    0,
+    1
+   ],
+   "sistem": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "bagian": "A",
+   "butir": "Peringatan selisih stock opname",
+   "manual": 1,
+   "sistem": 1,
+   "ok": true
+  },
+  {
+   "bagian": "A",
+   "butir": "Peringatan stok minimum",
+   "manual": 1,
+   "sistem": 1,
+   "ok": true
+  },
+  {
+   "bagian": "B",
+   "butir": "Saldo stok yang berbeda dari 50 saldo",
+   "manual": 0,
+   "sistem": 0,
+   "ok": true
+  },
+  {
+   "bagian": "B",
+   "butir": "Saldo negatif selama riwayat",
+   "manual": 0,
+   "sistem": 0,
+   "ok": true
+  },
+  {
+   "bagian": "B",
+   "butir": "Throughput (unit/jam)",
+   "manual": 35.1,
+   "sistem": 35.1,
+   "ok": true
+  },
+  {
+   "bagian": "B",
+   "butir": "Dock-to-stock (menit)",
+   "manual": 40.5,
+   "sistem": 40.5,
+   "ok": true
+  },
+  {
+   "bagian": "B",
+   "butir": "Akurasi picking (%)",
+   "manual": 89.7,
+   "sistem": 89.7,
+   "ok": true
+  },
+  {
+   "bagian": "B",
+   "butir": "Akurasi persediaan (%)",
+   "manual": 69.2,
+   "sistem": 69.2,
+   "ok": true
+  },
+  {
+   "bagian": "C",
+   "butir": "Kombinasi peran dan endpoint yang sesuai dari 76",
+   "manual": 76,
+   "sistem": 76,
+   "ok": true
+  },
+  {
+   "bagian": "D",
+   "butir": "20 pengambilan 4 unit serentak dari stok 50: diterima dan sisa stok",
+   "manual": [
+    12,
+    2
+   ],
+   "sistem": [
+    12,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "bagian": "D",
+   "butir": "Dua penempatan 15 unit serentak ke rak kosong berkapasitas 20 (10 percobaan): [diterima, galat server, rak melebihi kapasitas]",
+   "manual": [
+    10,
+    0,
+    0
+   ],
+   "sistem": [
+    10,
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "bagian": "D",
+   "butir": "Dua penempatan 15 unit serentak ke rak sudah berisi kedua barang berkapasitas 20 (10 percobaan): [diterima, galat server, rak melebihi kapasitas]",
+   "manual": [
+    10,
+    0,
+    0
+   ],
+   "sistem": [
+    10,
+    0,
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "B": {
+  "aktivitas": 440,
+  "saldo": 50
+ },
+ "C": [
+  {
+   "m": "POST",
+   "u": "/api/aktivitas",
+   "boleh": "O",
+   "operator": 400,
+   "supervisor": 403,
+   "manajer": 403,
+   "tanpa": 401
+  },
+  {
+   "m": "POST",
+   "u": "/api/aktivitas/999999/koreksi",
+   "boleh": "S",
+   "operator": 403,
+   "supervisor": 404,
+   "manajer": 403,
+   "tanpa": 401
+  },
+  {
+   "m": "GET",
+   "u": "/api/aktivitas",
+   "boleh": "OSM",
+   "operator": 200,
+   "supervisor": 200,
+   "manajer": 200,
+   "tanpa": 401
+  },
+  {
+   "m": "POST",
+   "u": "/api/barang",
+   "boleh": "S",
+   "operator": 403,
+   "supervisor": 400,
+   "manajer": 403,
+   "tanpa": 401
+  },
+  {
+   "m": "PUT",
+   "u": "/api/barang/999999",
+   "boleh": "S",
+   "operator": 403,
+   "supervisor": 400,
+   "manajer": 403,
+   "tanpa": 401
+  },
+  {
+   "m": "DELETE",
+   "u": "/api/barang/999999",
+   "boleh": "S",
+   "operator": 403,
+   "supervisor": 404,
+   "manajer": 403,
+   "tanpa": 401
+  },
+  {
+   "m": "GET",
+   "u": "/api/barang",
+   "boleh": "OSM",
+   "operator": 200,
+   "supervisor": 200,
+   "manajer": 200,
+   "tanpa": 401
+  },
+  {
+   "m": "POST",
+   "u": "/api/kategori",
+   "boleh": "S",
+   "operator": 403,
+   "supervisor": 400,
+   "manajer": 403,
+   "tanpa": 401
+  },
+  {
+   "m": "POST",
+   "u": "/api/lokasi",
+   "boleh": "S",
+   "operator": 403,
+   "supervisor": 400,
+   "manajer": 403,
+   "tanpa": 401
+  },
+  {
+   "m": "PUT",
+   "u": "/api/lokasi/999999",
+   "boleh": "S",
+   "operator": 403,
+   "supervisor": 400,
+   "manajer": 403,
+   "tanpa": 401
+  },
+  {
+   "m": "GET",
+   "u": "/api/pengguna",
+   "boleh": "S",
+   "operator": 403,
+   "supervisor": 200,
+   "manajer": 403,
+   "tanpa": 401
+  },
+  {
+   "m": "POST",
+   "u": "/api/pengguna",
+   "boleh": "S",
+   "operator": 403,
+   "supervisor": 400,
+   "manajer": 403,
+   "tanpa": 401
+  },
+  {
+   "m": "PATCH",
+   "u": "/api/dokumen/999999/verifikasi",
+   "boleh": "S",
+   "operator": 403,
+   "supervisor": 404,
+   "manajer": 403,
+   "tanpa": 401
+  },
+  {
+   "m": "PATCH",
+   "u": "/api/dokumen/999999/selesai",
+   "boleh": "OS",
+   "operator": 404,
+   "supervisor": 404,
+   "manajer": 403,
+   "tanpa": 401
+  },
+  {
+   "m": "GET",
+   "u": "/api/dashboard",
+   "boleh": "SM",
+   "operator": 403,
+   "supervisor": 200,
+   "manajer": 200,
+   "tanpa": 401
+  },
+  {
+   "m": "GET",
+   "u": "/api/peringatan",
+   "boleh": "SM",
+   "operator": 403,
+   "supervisor": 200,
+   "manajer": 200,
+   "tanpa": 401
+  },
+  {
+   "m": "PATCH",
+   "u": "/api/peringatan/999999",
+   "boleh": "S",
+   "operator": 403,
+   "supervisor": 400,
+   "manajer": 403,
+   "tanpa": 401
+  },
+  {
+   "m": "GET",
+   "u": "/api/kpi",
+   "boleh": "M",
+   "operator": 403,
+   "supervisor": 403,
+   "manajer": 200,
+   "tanpa": 401
+  },
+  {
+   "m": "GET",
+   "u": "/api/laporan",
+   "boleh": "M",
+   "operator": 403,
+   "supervisor": 403,
+   "manajer": 200,
+   "tanpa": 401
+  }
+ ]
+}

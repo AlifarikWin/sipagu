@@ -55,7 +55,7 @@ function GrafikJam({ data }) {
       <div className="mt-1 flex gap-1.5 border-t border-slate-200 pt-1">
         {rows.map((d) => <div key={d.jam} className={`flex-1 text-center text-[10px] tabular-nums ${d.jam === now ? "font-semibold text-blue-700" : "text-slate-400"}`}>{String(d.jam).padStart(2, "0")}</div>)}
       </div>
-      <div className="mt-3 flex gap-4 text-xs text-slate-600">
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
         <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" /> Unit masuk (penerimaan)</span>
         <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-violet-500" /> Unit keluar (pengiriman)</span>
       </div>
@@ -83,7 +83,7 @@ function PanelPeringatan({ data, bolehTangani }) {
     <Card className="flex h-full flex-col overflow-hidden">
       <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
         <h2 className="flex items-center gap-2 font-semibold text-slate-900"><Bell className="h-4 w-4 text-red-600" /> Panel peringatan</h2>
-        <Link to="/peringatan" className="inline-flex items-center gap-1 text-sm font-medium text-blue-700">Semua <ArrowRight className="h-4 w-4" /></Link>
+        <Link to="/peringatan" className="-my-1.5 inline-flex items-center gap-1 py-1.5 text-sm font-medium text-blue-700">Semua <ArrowRight className="h-4 w-4" /></Link>
       </div>
       {data.daftar.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center px-4 py-10 text-center">
@@ -183,7 +183,7 @@ export default function Beranda() {
       <div className="space-y-5">
         {tampilLangkah && <LangkahMemulai r={ringkasan} />}
 
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-6 xl:grid-cols-5 [&>*]:sm:col-span-2 [&>*:nth-child(n+4)]:sm:col-span-3 [&>*:last-child]:col-span-2 [&>*:last-child]:sm:col-span-3 [&>*]:xl:!col-span-1">
           <KartuKpi icon={Activity} label="Aktivitas hari ini" nilai={angka(d.hari_ini.aktivitas)}
             ket={`${angka(d.hari_ini.unit_masuk)} unit masuk · ${angka(d.hari_ini.unit_keluar)} keluar`} to="/aktivitas" />
           <KartuKpi icon={Gauge} label={<><em>Throughput</em> per jam</>} nilai={angka(k.throughput_sejam)} satuan="unit"
@@ -196,11 +196,11 @@ export default function Beranda() {
           <KartuKpi icon={Bell} label="Peringatan aktif" nilai={angka(d.peringatan.aktif)} ket={d.peringatan.aktif ? "perlu ditindaklanjuti" : "semua tertangani"} to="/peringatan" />
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-5 lg:items-start">
-          <Card className="overflow-hidden lg:col-span-3">
+        <div className="grid gap-5 lg:grid-cols-5 lg:grid-rows-[auto_auto_1fr] lg:items-start">
+          <Card className="overflow-hidden lg:col-span-3 lg:row-span-3">
             <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
               <h2 className="flex items-center gap-2 font-semibold text-slate-900"><Activity className="h-4 w-4 text-blue-700" /> Umpan aktivitas <em className="font-normal text-slate-500">real-time</em></h2>
-              <Link to="/aktivitas" className="inline-flex items-center gap-1 text-sm font-medium text-blue-700">Semua <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/aktivitas" className="-my-1.5 inline-flex items-center gap-1 py-1.5 text-sm font-medium text-blue-700">Semua <ArrowRight className="h-4 w-4" /></Link>
             </div>
             <Feed rows={d.terkini} baru={baru} kosong={
               <div className="px-4 py-12 text-center">
@@ -209,16 +209,13 @@ export default function Beranda() {
               </div>} />
           </Card>
           <div className="lg:col-span-2"><PanelPeringatan data={d.peringatan} bolehTangani={user.peran === "supervisor"} /></div>
-        </div>
-
-        <div className="grid gap-5 lg:grid-cols-5">
-          <Card className="p-4 lg:col-span-3">
+          <Card className="p-4 lg:col-span-2">
             <h2 className="mb-4 font-semibold text-slate-900">Grafik <em>throughput</em> per jam hari ini</h2>
             <GrafikJam data={d.per_jam} />
           </Card>
           <Card className="p-4 lg:col-span-2">
             <h2 className="mb-3 font-semibold text-slate-900">Status zona gudang</h2>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <div className="flex flex-wrap gap-2 [&>*]:grow [&>*]:basis-28">
               {d.zona.map((z) => (
                 <KotakZona key={z.zona} judul={`Zona ${z.zona}`} aktivitas={z.aktivitas} pct={zonaPct(z)} to={`/stok?zona=${encodeURIComponent(z.zona)}`}
                   isi={`${angka(z.terisi)} / ${angka(z.kapasitas)} unit (${zonaPct(z)}%)`} />

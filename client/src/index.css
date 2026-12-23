@@ -10,6 +10,17 @@ body { @apply bg-slate-50 text-slate-800 antialiased; }
 /* fokus yang jelas untuk navigasi papan ketik */
 :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
 
+/* transisi halus; dimatikan bila pengguna meminta gerakan dikurangi */
+@keyframes masuk-halaman { from { opacity: 0; transform: translateY(6px); } }
+@keyframes masuk-tirai { from { opacity: 0; } }
+@keyframes masuk-dialog { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.masuk-halaman { animation: masuk-halaman .2s ease-out; }
+.masuk-tirai { animation: masuk-tirai .15s ease-out; }
+.masuk-dialog { animation: masuk-dialog .2s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
 @media print {
   .no-print { display: none !important; }
   body { background: white; }

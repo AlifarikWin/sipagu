@@ -49,7 +49,7 @@ export default function Feed({ rows, baru = new Set(), kosong }) {
           <span className="hidden w-16 shrink-0 font-mono text-xs text-slate-500 sm:block">{jam(a.waktu)}</span>
           <JenisChip id={a.jenis_aktivitas} />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-medium text-slate-900">{a.nama_barang}</span>
+            <span className="block text-sm font-medium text-slate-900">{a.nama_barang}</span>
             <span className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500"><Rute a={a} /> <span>· {a.operator}</span><span className="font-mono sm:hidden">· {jam(a.waktu)}</span></span>
           </span>
           <span className={`shrink-0 text-right text-sm font-semibold ${a.id_koreksi ? "text-slate-400 line-through" : "text-slate-900"}`}><Jumlah a={a} /></span>

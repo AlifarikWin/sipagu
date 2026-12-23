@@ -14,12 +14,12 @@ export default function OperatorBeranda() {
     <>
       <h1 className="text-xl font-semibold text-slate-900">{sapaan()}, {user.nama.split(" ")[0]}</h1>
       <p className="mt-1 text-sm text-slate-500">Pilih aktivitas yang sedang Anda kerjakan.</p>
-      <ul className="mt-5 space-y-3">
+      <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {JENIS.map((j) => (
           <li key={j.id}>
-            <Link to={`/aktivitas/${j.id}`} className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition active:scale-[0.99] hover:border-blue-300 hover:shadow-md">
+            <Link to={`/aktivitas/${j.id}`} className="flex h-full items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition active:scale-[0.99] hover:border-blue-300 hover:shadow-md">
               <div className="rounded-xl bg-blue-50 p-3 text-blue-700"><j.icon className="h-6 w-6" aria-hidden /></div>
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <div className="font-semibold text-slate-900">
                   {j.italic ? <em>{j.label}</em> : j.label}
                   {j.en && <span className="font-normal text-slate-500"> (<em>{j.en}</em>)</span>}

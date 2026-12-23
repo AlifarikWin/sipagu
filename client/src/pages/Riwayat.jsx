@@ -14,7 +14,7 @@ export default function Riwayat() {
     <>
       <h1 className="text-xl font-semibold text-slate-900">Riwayat saya</h1>
       <p className="mt-1 text-sm text-slate-500">Aktivitas yang pernah Anda catat.</p>
-      <div className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1">
+      <div className="mt-4 flex flex-wrap gap-2">
         {[{ id: "", pendek: "Semua" }, ...JENIS].map((j) => (
           <button key={j.id} onClick={() => list.set({ jenis: j.id })}
             className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ${list.params.jenis === j.id ? "bg-blue-700 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200"}`}>
@@ -34,7 +34,7 @@ export default function Riwayat() {
                   <div className="mt-0.5 rounded-lg bg-slate-100 p-2 text-slate-600"><J.icon className="h-4 w-4" /></div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="truncate font-medium text-slate-900">{a.nama_barang}</span>
+                      <span className="min-w-0 font-medium text-slate-900">{a.nama_barang}</span>
                       <span className="shrink-0 text-sm font-semibold text-slate-900"><Jumlah a={a} /></span>
                     </div>
                     <div className="text-xs text-slate-500">

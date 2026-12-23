@@ -61,7 +61,7 @@ export default function UjiLatensi() {
         </ol>
         <p className="mt-2 text-xs text-slate-500">Data tersimpan di peramban ini sampai dikosongkan. Pengukuran otomatis 100 aktivitas juga tersedia lewat perintah <code className="rounded bg-slate-100 px-1">npm run uji:latensi</code>.</p>
       </Card>
-      <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-5">
+      <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-5 [&>*:last-child]:col-span-2 [&>*:last-child]:lg:col-span-1">
         <Stat label="Event diterima" nilai={angka(lat.length)} />
         <Stat label="Rata-rata" nilai={rata == null ? "–" : `${rata.toFixed(1)} ms`} />
         <Stat label="Terkecil" nilai={urut.length ? `${urut[0]} ms` : "–"} />
@@ -72,17 +72,17 @@ export default function UjiLatensi() {
         <div className="max-h-[28rem] overflow-auto">
           <table className="w-full text-left text-sm">
             <thead className="sticky top-0 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
-              <tr><th className="px-4 py-2">No</th><th className="px-4 py-2">Jenis</th><th className="px-4 py-2">Barang</th><th className="px-4 py-2">Disimpan</th><th className="px-4 py-2">Diterima</th><th className="px-4 py-2 text-right">Latensi</th></tr>
+              <tr><th className="hidden px-4 py-2 sm:table-cell">No</th><th className="px-4 py-2">Jenis</th><th className="px-4 py-2">Barang</th><th className="hidden px-4 py-2 sm:table-cell">Disimpan</th><th className="hidden px-4 py-2 sm:table-cell">Diterima</th><th className="px-4 py-2 text-right">Latensi</th></tr>
             </thead>
             <tbody className="divide-y divide-slate-100 tabular-nums">
               {data.length === 0 ? <tr><td colSpan={6} className="px-4 py-10 text-center text-slate-500">{rekam ? "Menunggu aktivitas dari operator…" : "Perekaman dijeda."}</td></tr> :
                 [...data].reverse().slice(0, 300).map((d, i) => (
                   <tr key={`${d.id}-${i}`}>
-                    <td className="px-4 py-2 text-slate-500">{data.length - i}</td>
+                    <td className="hidden px-4 py-2 text-slate-500 sm:table-cell">{data.length - i}</td>
                     <td className="px-4 py-2"><JenisChip id={d.jenis} /></td>
                     <td className="px-4 py-2">{d.barang}</td>
-                    <td className="px-4 py-2 font-mono text-xs">{jam(d.disimpan)}.{String(d.disimpan % 1000).padStart(3, "0")}</td>
-                    <td className="px-4 py-2 font-mono text-xs">{jam(d.diterima)}.{String(d.diterima % 1000).padStart(3, "0")}</td>
+                    <td className="hidden px-4 py-2 font-mono text-xs sm:table-cell">{jam(d.disimpan)}.{String(d.disimpan % 1000).padStart(3, "0")}</td>
+                    <td className="hidden px-4 py-2 font-mono text-xs sm:table-cell">{jam(d.diterima)}.{String(d.diterima % 1000).padStart(3, "0")}</td>
                     <td className={`px-4 py-2 text-right font-semibold ${d.latensi < 2000 ? "text-emerald-700" : "text-red-700"}`}>{angka(d.latensi)} ms</td>
                   </tr>
                 ))}

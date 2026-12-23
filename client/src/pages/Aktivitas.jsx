@@ -47,14 +47,14 @@ function PilihDokumen({ jenisDok, onPilih }) {
       {list.length > 0 && (
         <div>
           <h2 className="mb-2 text-sm font-semibold text-slate-700">Dokumen yang sedang dikerjakan</h2>
-          <ul className="space-y-2">
+          <ul className="grid gap-2 md:grid-cols-2">
             {list.map((d) => (
               <li key={d.id_dokumen}>
-                <button onClick={() => onPilih(d)} className="flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-left shadow-sm hover:border-blue-300">
+                <button onClick={() => onPilih(d)} className="flex h-full w-full items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-left shadow-sm hover:border-blue-300">
                   <FileText className="h-5 w-5 shrink-0 text-slate-400" />
                   <span className="min-w-0 flex-1">
                     <span className="block font-mono text-sm font-semibold text-slate-900">{d.no_dokumen}</span>
-                    <span className="block truncate text-sm text-slate-500">{d.mitra} · {d.jumlah_aktivitas} barang tercatat</span>
+                    <span className="block text-sm text-slate-500">{d.mitra} · {d.jumlah_aktivitas} barang tercatat</span>
                   </span>
                   <ArrowRight className="h-5 w-5 text-slate-300" />
                 </button>
@@ -215,7 +215,7 @@ export default function Aktivitas() {
         <PilihDokumen jenisDok={j.dokumen} onPilih={setDokumen} />
       ) : hasil ? (
         /* ---------- Konfirmasi ---------- */
-        <div className="space-y-4">
+        <div className="mx-auto max-w-xl space-y-4">
           <div className="rounded-2xl border border-emerald-200 bg-white p-5 text-center shadow-sm">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50"><CheckCircle2 className="h-8 w-8 text-emerald-600" /></div>
             <p className="mt-3 text-lg font-semibold text-slate-900">Data tersimpan</p>
@@ -235,15 +235,18 @@ export default function Aktivitas() {
       ) : (
         /* ---------- Formulir pemindaian ---------- */
         <div className="space-y-3">
+          {/* tablet dan laptop: hasil pindai di kiri; kamera, lalu jumlah, di kanan */}
           {dokumen && (
             <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm shadow-sm">
               <FileText className="h-4 w-4 shrink-0 text-slate-400" />
-              <span className="min-w-0 flex-1 truncate"><span className="font-mono font-semibold">{dokumen.no_dokumen}</span> <span className="text-slate-500">· {dokumen.mitra}</span></span>
+              <span className="min-w-0 flex-1 truncate" title={dokumen.mitra}><span className="font-mono font-semibold">{dokumen.no_dokumen}</span> <span className="text-slate-500">· {dokumen.mitra}</span></span>
               <button onClick={() => setTutupDok(true)} className="shrink-0 rounded-lg px-2 py-1 text-xs font-semibold text-emerald-700 hover:bg-emerald-50">Selesai</button>
               <button onClick={() => { setDokumen(null); setNilai({}); }} className="shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100">Ganti</button>
             </div>
           )}
 
+          <div className="grid gap-3 md:grid-cols-2 md:grid-rows-[auto_1fr] md:items-start md:gap-x-4">
+          <div className="min-w-0 space-y-3 empty:hidden md:col-start-2 md:row-start-1">
           <Scanner aktif={!!aktifSlot} judul={scanJudul} onScan={onScan} />
           {cari && <p className="flex items-center gap-2 text-sm text-slate-500"><Loader2 className="h-4 w-4 animate-spin" /> Mencari kode…</p>}
           {err && (
@@ -253,12 +256,18 @@ export default function Aktivitas() {
             </div>
           )}
 
+          </div>
+
+          <div className="min-w-0 space-y-3 md:col-start-1 md:row-span-2 md:row-start-1">
           {j.tetap?.asal && <Tetap label="Dari" kode={j.tetap.asal} />}
           {slots.map((s) => (
             <Slot key={s} label={SLOT_LABEL[s]} nilai={nilai[s]} aktif={aktifSlot === s} onUlang={() => { setUlang(s); setErr(""); }} />
           ))}
           {j.tetap?.tujuan && <Tetap label="Ke" kode={j.tetap.tujuan} />}
 
+          </div>
+
+          <div className={`min-w-0 space-y-3 empty:hidden md:col-start-2 ${aktifSlot || err || cari ? "md:row-start-2" : "md:row-span-2 md:row-start-1"}`}>
           {slots.every((s) => nilai[s]) && !ulang && (
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
               <label htmlFor="jumlah" className="block text-sm font-medium text-slate-700">
@@ -284,6 +293,8 @@ export default function Aktivitas() {
           {slots.every((s) => nilai[s]) && !ulang && (
             <Button size="lg" icon={Send} className="w-full" disabled={!siap} loading={kirim} onClick={submit}>Kirim</Button>
           )}
+          </div>
+          </div>
         </div>
       )}
 

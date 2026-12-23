@@ -116,10 +116,10 @@ export default function AktivitasLog() {
         ) : list.rows.length === 0 ? (
           <EmptyState icon={History} title="Tidak ada aktivitas" message={berubah ? "Tidak ada aktivitas yang cocok dengan filter. Coba ubah tanggal atau atur ulang filter." : "Belum ada aktivitas yang tercatat hari ini."} />
         ) : (
-          <DataTable columns={columns} rows={list.rows} rowKey={(a) => a.id_aktivitas}
+          <DataTable lebar columns={columns} rows={list.rows} rowKey={(a) => a.id_aktivitas}
             rowClass={(a) => (a.id_koreksi ? "bg-amber-50/40" : "")}
             actions={bolehKoreksi ? (a) => bisa(a) && <Button size="sm" variant="secondary" icon={Undo2} onClick={() => setKoreksi(a)}>Koreksi</Button> : undefined}
-            mobileTitle={(a) => <span className="flex items-center justify-between gap-2"><span className="truncate">{a.nama_barang}</span><span className={a.id_koreksi ? "text-slate-400 line-through" : ""}><Jumlah a={a} /></span></span>}
+            mobileTitle={(a) => <span className="flex items-start justify-between gap-2"><span className="min-w-0">{a.nama_barang}</span><span className={a.id_koreksi ? "text-slate-400 line-through" : ""}><Jumlah a={a} /></span></span>}
             mobileSubtitle={(a) => (
               <span className="mt-1 flex flex-col gap-1">
                 <span className="flex flex-wrap items-center gap-2"><JenisChip id={a.jenis_aktivitas} />{ket(a)}<Rute a={a} /></span>

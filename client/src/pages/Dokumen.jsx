@@ -37,7 +37,7 @@ export default function Dokumen() {
   return (
     <>
       <PageHeader title="Dokumen" description="Surat jalan penerimaan dan pesanan pengiriman yang dikerjakan operator. Dokumen yang sudah selesai diverifikasi oleh supervisor." />
-      <div className="-mx-1 mb-3 flex gap-1 overflow-x-auto px-1">
+      <div className="mb-3 flex flex-wrap gap-1.5">
         {TAB.map((t) => (
           <button key={t.id} onClick={() => list.set({ status: t.id })}
             className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ${p.status === t.id ? "bg-blue-700 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"}`}>
@@ -60,10 +60,10 @@ export default function Dokumen() {
           <EmptyState icon={FileText} title={p.status === "selesai" ? "Tidak ada dokumen yang menunggu verifikasi" : "Tidak ada dokumen"}
             message={p.status === "selesai" ? "Dokumen muncul di sini setelah operator menandainya selesai." : "Tidak ada dokumen yang cocok dengan filter."} />
         ) : (
-          <DataTable columns={columns} rows={list.rows} rowKey={(d) => d.id_dokumen} onRowClick={(d) => setBuka(d.id_dokumen)}
+          <DataTable lebar columns={columns} rows={list.rows} rowKey={(d) => d.id_dokumen} onRowClick={(d) => setBuka(d.id_dokumen)}
             actions={(d) => <Button size="sm" variant={d.status === "selesai" && user.peran === "supervisor" ? "primary" : "secondary"} onClick={() => setBuka(d.id_dokumen)}>
               {d.status === "selesai" && user.peran === "supervisor" ? "Periksa" : "Rincian"}</Button>}
-            mobileTitle={(d) => <span className="flex items-center justify-between gap-2"><span className="font-mono">{d.no_dokumen}</span><StatusDok s={d.status} pendek /></span>}
+            mobileTitle={(d) => <span className="flex flex-wrap items-center gap-x-2 gap-y-1"><span className="whitespace-nowrap font-mono">{d.no_dokumen}</span><StatusDok s={d.status} pendek /></span>}
             mobileSubtitle={(d) => <>{d.mitra} · {d.jumlah_aktivitas} baris · {waktuLengkap(d.tanggal)}</>} />
         )}
         <Pagination meta={list.meta} onPage={list.setPage} />

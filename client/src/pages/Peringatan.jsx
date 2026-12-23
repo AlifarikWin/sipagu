@@ -168,7 +168,7 @@ export default function Peringatan() {
                 <div className="flex flex-wrap gap-1.5">
                   {[["", "Semua jenis"], ...jenisTersedia.map((j) => [j, JENIS_PER[j].teks || JENIS_PER[j].label])].map(([id, label]) => (
                     <button key={id} onClick={() => list.set({ jenis: id })}
-                      className={`rounded-full px-3 py-1 text-xs font-medium ${p.jenis === id ? "bg-blue-700 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200"}`}>
+                      className={`rounded-full px-3 py-2 text-xs font-medium ${p.jenis === id ? "bg-blue-700 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200"}`}>
                       {label}{id && list.aktif?.[id] ? ` (${list.aktif[id]})` : ""}
                     </button>
                   ))}
@@ -207,7 +207,7 @@ export default function Peringatan() {
               <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
                 <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900"><FileCheck2 className="h-4 w-4 text-slate-500" /> Dokumen menunggu verifikasi
                   <span className="rounded-full bg-slate-100 px-2 text-xs font-medium text-slate-600">{dok.total}</span></h2>
-                <Link to="/dokumen" className="text-sm font-medium text-blue-700">Semua</Link>
+                <Link to="/dokumen" className="-my-1.5 py-1.5 text-sm font-medium text-blue-700">Semua</Link>
               </div>
               {dok.rows.length === 0 ? <p className="px-4 py-6 text-center text-sm text-slate-500">Tidak ada dokumen yang menunggu verifikasi.</p> : (
                 <ul className="divide-y divide-slate-100">

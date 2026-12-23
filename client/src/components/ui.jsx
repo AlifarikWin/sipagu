@@ -102,9 +102,9 @@ export function Modal({ open, title, description, onClose, children, footer, siz
   if (!open) return null;
   const w = size === "sm" ? "sm:max-w-md" : size === "lg" ? "sm:max-w-2xl" : "sm:max-w-lg";
   return createPortal(
-    <div className="no-print fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose?.()}>
+    <div className="no-print masuk-tirai fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose?.()}>
       <div ref={ref} role="dialog" aria-modal="true" aria-labelledby="modal-title"
-        className={cx("flex max-h-[92vh] w-full flex-col rounded-t-2xl bg-white shadow-xl sm:rounded-2xl", w)}>
+        className={cx("masuk-dialog flex max-h-[92vh] w-full flex-col rounded-t-2xl bg-white shadow-xl sm:rounded-2xl", w)}>
         <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4">
           <div>
             <h2 id="modal-title" className="text-base font-semibold text-slate-900">{title}</h2>
@@ -196,24 +196,26 @@ export function Card({ className, children }) {
 
 /**
  * Tabel data yang berubah menjadi daftar kartu pada layar kecil.
- * columns: [{ key, header, render(row), className, mobile: false }]
+ * Perubahan mengikuti lebar wadah, bukan lebar layar, sehingga tabel tidak pernah terpotong.
+ * columns: [{ key, header, render(row), className, mobile: false }]; lebar: tabel dengan banyak kolom
  */
-export function DataTable({ columns, rows, rowKey, mobileTitle, mobileSubtitle, actions, selectable, selected, onSelect, onRowClick, rowClass }) {
+export function DataTable({ columns, rows, rowKey, mobileTitle, mobileSubtitle, actions, selectable, selected, onSelect, onRowClick, rowClass, lebar = false }) {
   const allSel = selectable && rows.length > 0 && rows.every((r) => selected.has(rowKey(r)));
   const toggleAll = () => onSelect(allSel ? new Set([...selected].filter((k) => !rows.some((r) => rowKey(r) === k))) : new Set([...selected, ...rows.map(rowKey)]));
   const toggle = (k) => { const s = new Set(selected); s.has(k) ? s.delete(k) : s.add(k); onSelect(s); };
+  const sel = lebar ? "px-2.5 first:pl-4 last:pr-4" : "px-4";
   return (
-    <>
-      {/* layar lebar */}
-      <div className="hidden overflow-x-auto md:block">
+    <div className="@container">
+      {/* wadah lebar */}
+      <div className={cx("hidden overflow-x-auto", lebar ? "@min-[58.5rem]:block" : "@min-[42rem]:block")}>
         <table className="w-full text-left text-sm">
           <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
             <tr>
               {selectable && (
                 <th className="w-10 px-4 py-3"><input type="checkbox" checked={allSel} onChange={toggleAll} aria-label="Pilih semua di halaman ini" className="h-4 w-4 rounded border-slate-300" /></th>
               )}
-              {columns.map((c) => <th key={c.key} className={cx("px-4 py-3 font-semibold", c.className)}>{c.header}</th>)}
-              {actions && <th className="px-4 py-3 text-right font-semibold">Aksi</th>}
+              {columns.map((c) => <th key={c.key} className={cx(sel, "py-3 font-semibold", c.className)}>{c.header}</th>)}
+              {actions && <th className={cx(sel, "py-3 text-right font-semibold")}>Aksi</th>}
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -223,15 +225,15 @@ export function DataTable({ columns, rows, rowKey, mobileTitle, mobileSubtitle, 
                 {selectable && (
                   <td className="px-4 py-3"><input type="checkbox" checked={selected.has(rowKey(r))} onChange={() => toggle(rowKey(r))} aria-label="Pilih baris" className="h-4 w-4 rounded border-slate-300" /></td>
                 )}
-                {columns.map((c) => <td key={c.key} className={cx("px-4 py-3 text-slate-700", c.className)}>{c.render ? c.render(r) : r[c.key]}</td>)}
-                {actions && <td className="whitespace-nowrap px-4 py-2 text-right">{actions(r)}</td>}
+                {columns.map((c) => <td key={c.key} className={cx(sel, "py-3 text-slate-700", c.className)}>{c.render ? c.render(r) : r[c.key]}</td>)}
+                {actions && <td className={cx(sel, "whitespace-nowrap py-2 text-right")}>{actions(r)}</td>}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {/* layar kecil */}
-      <ul className="divide-y divide-slate-100 md:hidden">
+      {/* wadah sempit */}
+      <ul className={cx("divide-y divide-slate-100", lebar ? "@min-[58.5rem]:hidden" : "@min-[42rem]:hidden")}>
         {rows.map((r) => (
           <li key={rowKey(r)} onClick={onRowClick && ((e) => !e.target.closest("button,a,input") && onRowClick(r))}
             className={cx("flex items-start gap-3 px-4 py-3", onRowClick && "cursor-pointer active:bg-slate-50", rowClass?.(r))}>
@@ -244,7 +246,7 @@ export function DataTable({ columns, rows, rowKey, mobileTitle, mobileSubtitle, 
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 }
 

@@ -79,7 +79,7 @@ export default function Scanner({ aktif, judul, onScan }) {
         <p className="text-sm font-semibold text-slate-800">{judul}</p>
         {aman && (
           <button type="button" onClick={() => setMode(mode === "kamera" ? "manual" : "kamera")}
-            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-blue-700 hover:bg-blue-50">
+            className="inline-flex items-center gap-1.5 -my-1.5 rounded-lg px-2 py-2.5 text-xs font-medium text-blue-700 hover:bg-blue-50">
             {mode === "kamera" ? <><Keyboard className="h-4 w-4" /> Ketik kode</> : <><Camera className="h-4 w-4" /> Pakai kamera</>}
           </button>
         )}

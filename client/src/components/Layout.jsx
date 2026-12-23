@@ -131,6 +131,17 @@ export function AppLayout() {
   const [open, setOpen] = useState(false);
   const loc = useLocation();
   useEffect(() => setOpen(false), [loc.pathname]);
+  // menu geser ditutup dengan Escape, dan otomatis saat layar melebar menjadi tampilan sidebar
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e) => e.key === "Escape" && setOpen(false);
+    const lebar = window.matchMedia("(min-width: 64rem)");
+    const tutup = (e) => e.matches && setOpen(false);
+    document.addEventListener("keydown", esc);
+    lebar.addEventListener("change", tutup);
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", esc); lebar.removeEventListener("change", tutup); document.body.style.overflow = ""; };
+  }, [open]);
   return (
     <div className="min-h-full">
       <aside className="no-print fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-slate-200 bg-white lg:block">
@@ -143,19 +154,17 @@ export function AppLayout() {
         <Brand />
         <LoncengPeringatan />
       </header>
-      {open && (
-        <div className="no-print fixed inset-0 z-40 lg:hidden">
-          <div className="absolute inset-0 bg-slate-900/40" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85%] bg-white shadow-xl">
+      <div inert={!open} className={`no-print fixed inset-0 z-40 overflow-hidden transition-[visibility] duration-300 lg:hidden ${open ? "visible" : "invisible"}`}>
+          <div className={`absolute inset-0 bg-slate-900/40 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`} onClick={() => setOpen(false)} />
+          <aside className={`absolute inset-y-0 left-0 w-72 max-w-[85%] bg-white shadow-xl transition-transform duration-300 ease-out ${open ? "translate-x-0" : "-translate-x-full"}`}>
             <button onClick={() => setOpen(false)} className="absolute right-3 top-5 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100" aria-label="Tutup menu">
               <X className="h-5 w-5" />
             </button>
             <SidebarContent onNavigate={() => setOpen(false)} />
           </aside>
-        </div>
-      )}
+      </div>
       <main className="lg:pl-64">
-        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8"><Outlet /></div>
+        <div key={loc.pathname} className="masuk-halaman mx-auto w-full max-w-[1920px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8"><Outlet /></div>
       </main>
     </div>
   );
@@ -163,20 +172,21 @@ export function AppLayout() {
 
 /** Tata letak untuk Operator: dioptimalkan untuk ponsel dengan navigasi bawah. */
 export function OperatorLayout() {
+  const loc = useLocation();
   const tab = ({ isActive }) => `flex flex-1 flex-col items-center gap-0.5 py-2 text-xs font-medium ${isActive ? "text-blue-700" : "text-slate-500"}`;
   return (
     <div className="flex min-h-full flex-col">
       <header className="no-print sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-xl items-center justify-between px-4">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Brand />
           <div className="flex items-center gap-3">
             <ConnectionStatus />
           </div>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-xl flex-1 px-4 pb-24 pt-5"><Outlet /></main>
+      <main key={loc.pathname} className="masuk-halaman mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-5 sm:px-6"><Outlet /></main>
       <nav className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)]" aria-label="Navigasi utama">
-        <div className="mx-auto flex max-w-xl">
+        <div className="mx-auto flex max-w-6xl">
           <NavLink to="/" end className={tab}><Home className="h-5 w-5" aria-hidden />Beranda</NavLink>
           <NavLink to="/riwayat" className={tab}><History className="h-5 w-5" aria-hidden />Riwayat</NavLink>
           <NavLink to="/profil" className={tab}><UserCog className="h-5 w-5" aria-hidden />Profil</NavLink>

@@ -54,7 +54,7 @@ function Tren({ L }) {
         ))}
       </div>
       <div className="mt-1 flex gap-1 border-t border-slate-200 pt-1">
-        {L.rekap.map((r, i) => <div key={r.tanggal} className="min-w-0 flex-1 truncate text-center text-[10px] tabular-nums text-slate-400">{!banyak || i % Math.ceil(L.rekap.length / 10) === 0 ? tglPendek(r.tanggal) : ""}</div>)}
+        {L.rekap.map((r, i) => <div key={r.tanggal} className="flex min-w-0 flex-1 justify-center text-[10px] tabular-nums text-slate-400">{!banyak || i % Math.ceil(L.rekap.length / 6) === 2 ? <span className="whitespace-nowrap">{tglPendek(r.tanggal)}</span> : ""}</div>)}
       </div>
       <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600">
         {L.kolom.map((k) => <span key={k.id} className="inline-flex items-center gap-1.5"><span className={`h-2.5 w-2.5 rounded-sm ${WARNA[k.id]}`} />{k.label}</span>)}
@@ -130,36 +130,36 @@ export default function Laporan() {
               dasar={`${k.akurasi_persediaan.berselisih} dari ${k.akurasi_persediaan.lokasi} lokasi berselisih saat opname`} target={t.akurasi_persediaan} baik={k.akurasi_persediaan.nilai >= t.akurasi_persediaan} />
           </div>
 
-          <div className="grid gap-5 xl:grid-cols-5">
-            <Card className="p-4 xl:col-span-2">
+          <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+            <Card className="min-w-0 p-4">
               <h2 className="mb-4 font-semibold text-slate-900">Tren aktivitas harian</h2>
               {L.total.total === 0 ? <p className="py-16 text-center text-sm text-slate-500">Tidak ada aktivitas pada periode ini.</p> : <Tren L={L} />}
             </Card>
-            <Card className="overflow-hidden xl:col-span-3">
+            <Card className="min-w-0 overflow-hidden">
               <div className="border-b border-slate-200 px-4 py-3"><h2 className="font-semibold text-slate-900">Rekap jumlah aktivitas per hari</h2></div>
               <div className="max-h-96 overflow-auto">
-                <table className="w-full text-right text-sm tabular-nums">
-                  <thead className="sticky top-0 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                <table className="w-full text-right text-xs tabular-nums sm:text-sm">
+                  <thead className="sticky top-0 z-10 bg-slate-50 text-[9px] tracking-tight text-slate-500 min-[24rem]:text-[10px] min-[24rem]:tracking-normal sm:text-xs sm:uppercase">
                     <tr>
-                      <th className="px-3 py-2 text-left font-semibold">Tanggal</th>
-                      {L.kolom.map((c) => <th key={c.id} className="px-3 py-2 font-semibold">{c.id === "opname" ? <em>Opname</em> : c.label}</th>)}
-                      <th className="px-3 py-2 font-semibold">Total</th>
+                      <th className="py-2 pl-2 pr-0.5 text-left sm:px-3 font-semibold">Tanggal</th>
+                      {L.kolom.map((c) => <th key={c.id} className="px-px py-2 min-[24rem]:px-0.5 font-semibold last:pr-2 sm:px-2 sm:last:pr-2">{c.id === "opname" ? <em>Opname</em> : c.label}</th>)}
+                      <th className="px-px py-2 min-[24rem]:px-0.5 font-semibold last:pr-2 sm:px-2 sm:last:pr-2">Total</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {[...L.rekap].reverse().map((r) => (
                       <tr key={r.tanggal} className={r.total ? "" : "text-slate-300"}>
-                        <td className="px-3 py-2 text-left">{tglPendek(r.tanggal)}</td>
-                        {L.kolom.map((c) => <td key={c.id} className="px-3 py-2">{r[c.id] || "–"}</td>)}
-                        <td className="px-3 py-2 font-semibold">{r.total}</td>
+                        <td className="py-2 pl-2 pr-0.5 text-left sm:px-3">{tglPendek(r.tanggal)}</td>
+                        {L.kolom.map((c) => <td key={c.id} className="px-px py-2 min-[24rem]:px-0.5 last:pr-2 sm:px-2 sm:last:pr-2">{r[c.id] || "–"}</td>)}
+                        <td className="px-px py-2 min-[24rem]:px-0.5 font-semibold last:pr-2 sm:px-2 sm:last:pr-2">{r.total}</td>
                       </tr>
                     ))}
                   </tbody>
                   <tfoot className="sticky bottom-0 border-t-2 border-slate-200 bg-white font-semibold">
                     <tr>
-                      <td className="px-3 py-2 text-left">Jumlah</td>
-                      {L.kolom.map((c) => <td key={c.id} className="px-3 py-2">{angka(L.total[c.id])}</td>)}
-                      <td className="px-3 py-2">{angka(L.total.total)}</td>
+                      <td className="py-2 pl-2 pr-0.5 text-left sm:px-3">Jumlah</td>
+                      {L.kolom.map((c) => <td key={c.id} className="px-px py-2 min-[24rem]:px-0.5 last:pr-2 sm:px-2 sm:last:pr-2">{angka(L.total[c.id])}</td>)}
+                      <td className="px-px py-2 min-[24rem]:px-0.5 last:pr-2 sm:px-2 sm:last:pr-2">{angka(L.total.total)}</td>
                     </tr>
                   </tfoot>
                 </table>
@@ -183,9 +183,9 @@ export default function Laporan() {
               <h2 className="font-semibold text-slate-900">Rekap per pencatat</h2>
               {L.per_operator.length === 0 ? <p className="mt-3 text-sm text-slate-500">Tidak ada aktivitas.</p> : (
                 <table className="mt-3 w-full text-sm">
-                  <thead className="text-left text-xs uppercase tracking-wide text-slate-500"><tr><th className="py-1.5 font-semibold">Nama</th><th className="py-1.5 text-right font-semibold">Aktivitas</th><th className="py-1.5 text-right font-semibold">Terima</th><th className="py-1.5 text-right font-semibold">Kirim</th></tr></thead>
+                  <thead className="text-left text-xs uppercase tracking-wide text-slate-500"><tr><th className="py-1.5 font-semibold">Nama</th><th className="py-1.5 pl-2 text-right font-semibold">Aktivitas</th><th className="py-1.5 pl-2 text-right font-semibold">Terima</th><th className="py-1.5 pl-2 text-right font-semibold">Kirim</th></tr></thead>
                   <tbody className="divide-y divide-slate-100 tabular-nums">
-                    {L.per_operator.map((r) => <tr key={r.nama}><td className="py-1.5">{r.nama}{r.peran !== "operator" && <span className="text-xs text-slate-500"> ({r.peran}, koreksi)</span>}</td><td className="py-1.5 text-right">{angka(r.n)}</td><td className="py-1.5 text-right">{angka(r.terima)}</td><td className="py-1.5 text-right">{angka(r.kirim)}</td></tr>)}
+                    {L.per_operator.map((r) => <tr key={r.nama}><td className="py-1.5">{r.nama}{r.peran !== "operator" && <span className="text-xs text-slate-500"> ({r.peran}, koreksi)</span>}</td><td className="py-1.5 pl-2 text-right">{angka(r.n)}</td><td className="py-1.5 pl-2 text-right">{angka(r.terima)}</td><td className="py-1.5 pl-2 text-right">{angka(r.kirim)}</td></tr>)}
                   </tbody>
                 </table>
               )}

@@ -104,7 +104,7 @@ export default function Stok() {
                 <li key={b.id_barang}>
                   <button type="button" disabled={!b.lokasi.length} onClick={() => toggle(b.id_barang)} aria-expanded={buka.has(b.id_barang)} className="flex w-full items-start gap-3 px-4 py-3 text-left">
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-medium text-slate-900">{b.nama_barang}</span>
+                      <span className="block font-medium text-slate-900">{b.nama_barang}</span>
                       <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500"><span className="font-mono">{b.kode_barcode}</span><StatusStok b={b} /></span>
                     </span>
                     <span className="text-right">
